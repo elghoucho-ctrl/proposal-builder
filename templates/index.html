@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Proposal Builder</h1>
+            <p>Generate tailored proposals from RFPs using AI</p>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left: Input Form -->
+            <div class="card input-panel">
+                <h2>Upload Documents</h2>
+                <form id="proposal-form" enctype="multipart/form-data">
+
+                    <!-- RFP Upload -->
+                    <div class="form-group">
+                        <label for="rfp">RFP Document <span class="required">*required</span></label>
+                        <div class="file-drop" id="drop-rfp" data-input="rfp">
+                            <input type="file" id="rfp" name="rfp" accept=".pdf,.docx,.doc,.txt,.md" class="file-input">
+                            <div class="file-drop-content">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                <span class="file-drop-label">Drop RFP here or click to browse</span>
+                                <span class="file-drop-hint">PDF, DOCX, or TXT</span>
+                            </div>
+                            <div class="file-selected" style="display:none;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                <span class="file-name"></span>
+                                <button type="button" class="file-remove">&times;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Template Upload -->
+                    <div class="form-group">
+                        <label for="template">Standard Proposal Template</label>
+                        <div class="file-drop" id="drop-template" data-input="template">
+                            <input type="file" id="template" name="template" accept=".pdf,.docx,.doc,.txt,.md" class="file-input">
+                            <div class="file-drop-content">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                </svg>
+                                <span class="file-drop-label">Drop template here or click</span>
+                            </div>
+                            <div class="file-selected" style="display:none;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                <span class="file-name"></span>
+                                <button type="button" class="file-remove">&times;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q&A Upload -->
+                    <div class="form-group">
+                        <label for="qa">Q&A Answers Document</label>
+                        <div class="file-drop" id="drop-qa" data-input="qa">
+                            <input type="file" id="qa" name="qa" accept=".pdf,.docx,.doc,.txt,.md,.csv" class="file-input">
+                            <div class="file-drop-content">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                                <span class="file-drop-label">Drop Q&A doc here or click</span>
+                            </div>
+                            <div class="file-selected" style="display:none;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                <span class="file-name"></span>
+                                <button type="button" class="file-remove">&times;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supplementary Files -->
+                    <div class="form-group">
+                        <label for="supplementary">Additional Documents</label>
+                        <div class="file-drop" id="drop-supplementary" data-input="supplementary">
+                            <input type="file" id="supplementary" name="supplementary" accept=".pdf,.docx,.doc,.txt,.md,.csv" class="file-input" multiple>
+                            <div class="file-drop-content">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                <span class="file-drop-label">Drop extra files here or click</span>
+                                <span class="file-drop-hint">Multiple files OK</span>
+                            </div>
+                            <div class="file-selected multi" style="display:none;">
+                                <div class="multi-file-list"></div>
+                                <button type="button" class="file-remove">&times; Clear all</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Offering selector -->
+                    <div class="form-group">
+                        <label for="offering">Offering Focus</label>
+                        <select id="offering" name="offering">
+                            <option value="auto">Auto-detect from RFP</option>
+                            <option value="cho_edge">CHO Edge (Large Biologics)</option>
+                            <option value="lv_edge">LV Edge (Lentiviral Vectors)</option>
+                            <option value="aav_edge">AAV Edge (AAV Gene Therapy)</option>
+                        </select>
+                    </div>
+
+                    <!-- Additional instructions -->
+                    <div class="form-group">
+                        <label for="additional_instructions">Additional Instructions (optional)</label>
+                        <textarea id="additional_instructions" name="additional_instructions"
+                            placeholder="E.g. Emphasize our bispecific experience, highlight the 8-vector panel approach, mention our 50+ biopharma partners..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-generate" id="btn-submit">Generate Proposal</button>
+                </form>
+            </div>
+
+            <!-- Right: Output -->
+            <div class="card output-panel">
+                <h2>Generated Proposal</h2>
+
+                <div id="output-placeholder" class="output-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    <span>Upload your RFP and documents, then hit Generate</span>
+                </div>
+
+                <div id="spinner" class="spinner">
+                    <div class="spinner-dot"></div>
+                    <div class="spinner-dot"></div>
+                    <div class="spinner-dot"></div>
+                    <span>Analyzing documents & building proposal...</span>
+                </div>
+
+                <div id="output-content" class="output-content">
+                    <div id="proposal-title" class="proposal-title"></div>
+                    <div id="proposal-sections" class="proposal-sections"></div>
+
+                    <!-- Action items -->
+                    <div id="action-items-section" class="action-items-section" style="display:none;">
+                        <h3>Action Items</h3>
+                        <ul id="action-items-list"></ul>
+                    </div>
+
+                    <!-- Expert feedback -->
+                    <div id="expert-feedback-section" class="expert-feedback-section" style="display:none;">
+                        <h3>Expert Feedback & Suggestions</h3>
+                        <div id="expert-feedback-list" class="expert-feedback-list"></div>
+                    </div>
+
+                    <div class="action-row">
+                        <button id="btn-copy" class="btn-action">Copy All</button>
+                        <button id="btn-copy-markdown" class="btn-action">Copy as Markdown</button>
+                        <button id="btn-regenerate" class="btn-action">Regenerate</button>
+                    </div>
+                </div>
+
+                <div id="error-msg" class="error-msg"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
